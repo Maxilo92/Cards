@@ -1,26 +1,81 @@
-# Build directories
+# ==============================================================================
+# Cards Project - Future-Proof Git Ignore
+# ==============================================================================
+
+# --- Build Artifacts ---
 build/
 bin/
 obj/
+out/
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+*.app
+*.pdb
+*.exp
+*.ilk
 
-# Logs
-logs/
-*.log
-
-# IDEs
-.vscode/
-.idea/
-*.swp
-*.swo
-
-# OS generated files
-.DS_Store
-Thumbs.db
-
-# CMake generated files
+# --- CMake ---
 CMakeCache.txt
 CMakeFiles/
 CMakeScripts/
 cmake_install.cmake
 Makefile
 _deps/
+CPackConfig.cmake
+CPackSourceConfig.cmake
+install_manifest.txt
+
+# --- Logs & Reports ---
+logs/
+*.log
+cards_crash_report.log
+*.err
+*.out
+
+# --- Redundant Source Folders ---
+# We use thirdparty/imgui for the integrated version
+imgui-1.92.7/
+
+# --- IDEs & Editors ---
+.vscode/
+.idea/
+.vs/
+*.sln
+*.vcxproj
+*.filters
+*.user
+*.suo
+*.db
+*.opendb
+*.xcworkspace/
+xcuserdata/
+DerivedData/
+*.swp
+*.swo
+*~
+
+# --- OS Generated ---
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# --- Sensitive Information ---
+.env
+*.pem
+*.key
+secrets.*
+
+# --- Temporary Files ---
+*.tmp
+*.temp
+.cache/

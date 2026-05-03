@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.9] - 2026-05-03
+### Changed
+- Refined crash reporting system:
+    - Crash reports are now stored in a dedicated `logs/` directory.
+    - Filenames now include a Unix timestamp for uniqueness (e.g., `logs/crash_report_1714742400.log`).
+    - Updated `.gitignore` to exclude the `logs/` directory and all `.log` files.
+
 ## [0.1.8] - 2026-05-03
 ### Added
 - Integrated `Debug::Log` throughout `main.cpp` for better visibility during application startup.

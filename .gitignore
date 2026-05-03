@@ -3,6 +3,10 @@ build/
 bin/
 obj/
 
+# Logs
+logs/
+*.log
+
 # IDEs
 .vscode/
 .idea/

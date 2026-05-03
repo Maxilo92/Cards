@@ -8,6 +8,8 @@
 #include <cstdarg>
 #include <cstdio>
 #include <fstream>
+#include <filesystem>
+#include <ctime>
 #include <SDL3/SDL.h>
 
 #if defined(__APPLE__) || defined(__linux__)
@@ -30,7 +32,13 @@ static void SignalHandler(int sig) {
 
     std::cerr << "Error: signal " << sig << " (" << sig_name << ")" << std::endl;
 
-    std::ofstream report("cards_crash_report.log");
+    // Ensure logs directory exists
+    std::filesystem::create_directories("logs");
+
+    // Generate timestamped filename
+    std::string filename = "logs/crash_report_" + std::to_string(std::time(nullptr)) + ".log";
+
+    std::ofstream report(filename);
     if (report.is_open()) {
         report << "========================================" << std::endl;
         report << "FATAL APPLICATION CRASH REPORT" << std::endl;
@@ -61,8 +69,8 @@ static void SignalHandler(int sig) {
         report.close();
     }
 
-    SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Fatal Error", 
-        "The application has crashed.\n\nA crash report has been generated at 'cards_crash_report.log'.", NULL);
+    std::string errorMsg = "The application has crashed.\n\nA crash report has been generated at '" + filename + "'.";
+    SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Fatal Error", errorMsg.c_str(), NULL);
 
     _exit(1);
 }
